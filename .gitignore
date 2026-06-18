@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+serviceAccount.json
+.atlas/
+# working drops / local-only (not part of the deployable app)
+_incoming/
+app/
+.claude/
+# secrets — never commit
+.env
+.env.*
+*.env.txt
+agent/.env.txt

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Journee">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<!-- Journee "Meridian" type: Spectral (serif titles) + Albert Sans (body/UI) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Albert+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="./css/app.css">
+<title>Journee</title>
+</head>
+<body>
+
+<!-- TODAY — a "what needs you" dashboard. today.js renders each container and
+     emits its own section headers, so the order/visibility adapts per trip phase.
+     #td-grid is a single column on mobile (priority order, top→bottom) and a
+     spine + sticky companion rail on desktop (>=1024px). -->
+<section class="tab active" id="tab-today">
+  <div class="kicker"><span data-brand="name">Journee</span></div>
+  <h1 class="largetitle">Today</h1>
+  <div id="td-grid">
+    <div id="syncBar"></div>
+    <!-- main spine (mobile: stacks in priority order; desktop: left column) -->
+    <div class="td-spine">
+      <div id="td-hero"></div>
+      <div id="td-attention"></div>
+      <div id="td-today"></div>
+      <div id="td-tonight"></div>
+      <div id="td-horizon"></div>
+    </div>
+    <!-- ambient companion (desktop: sticky right rail) -->
+    <div class="td-rail">
+      <div id="td-copilot"></div>
+      <div id="td-intel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIPS -->
+<section class="tab" id="tab-trip">
+  <div class="kicker">Your travels</div>
+  <h1 class="largetitle">Trips</h1>
+  <div class="grouphdr">Library · tap to switch</div>
+  <div id="tp-trips"></div>
+  <div class="grouphdr">Cities · tap for detail</div>
+  <div id="tp-cities"></div>
+  <div class="grouphdr" id="tp-onward-hdr">Onward visas &amp; arrival cards</div>
+  <div class="group" id="tp-onward"></div>
+  <!-- This trip's own records — moved here from "More": docs vault, journal, wrapped.
+       Each module fills its container wherever it lives (renders a .toolCard). -->
+  <div class="grouphdr">This trip</div>
+  <div id="more-docs"></div>
+  <div id="more-journal"></div>
+  <div id="more-wrapped"></div>
+</section>
+
+<!-- PLAN -->
+<section class="tab" id="tab-plan">
+  <div class="kicker">Your days &amp; route</div>
+  <h1 class="largetitle">Plan</h1>
+  <div class="seg" id="plan-seg">
+    <button data-pane="days" class="on" aria-pressed="true">Days</button>
+    <button data-pane="route" aria-pressed="false">Route</button>
+    <button data-pane="discover" aria-pressed="false">Discover</button>
+  </div>
+  <div id="plan-days"></div>
+  <div id="plan-route" style="display:none">
+    <div id="plan-map"></div>
+    <div id="plan-body"></div>
+  </div>
+  <!-- Discover pane: your co-pilot's location/time-aware picks, save straight to a day (discovery.js) -->
+  <div id="plan-discover" style="display:none"></div>
+</section>
+
+<!-- MONEY -->
+<section class="tab" id="tab-money">
+  <div class="kicker">Recomputes live, offline</div>
+  <div class="titlebar"><h1 class="largetitle">Budget</h1>
+    <div class="money-actions">
+      <button class="mbtn" id="addExpBtn" type="button">＋ Spend</button>
+      <button class="mbtn ghost" id="adjBudBtn" type="button">Adjust</button>
+    </div></div>
+  <div id="budgetHero"></div>
+  <div id="mInsights" class="insights"></div>
+  <div id="mNudge"></div>
+  <div id="mSplit"></div>
+  <!-- power-user depth: headers carry ids so they hide cleanly for simple budgets -->
+  <div class="grouphdr" id="mForecastHdr">Forecast to trip's end</div>
+  <div class="group" id="mForecast"></div>
+  <div class="grouphdr" id="mCatHdr">Where it goes</div>
+  <div id="mCatViz"></div>
+  <div class="group" id="mByCat"></div>
+  <div class="grouphdr">Expenses</div>
+  <div class="group" id="mExpenses"></div>
+  <div class="grouphdr" id="mFxHdr">Currency converter</div>
+  <div class="group" id="mFx"></div>
+</section>
+
+<!-- PREPARE (was "More") — readiness & in-country tools, plus app settings.
+     Discover moved to Plan; the per-trip records (docs/journal/wrapped) moved to Trips. -->
+<section class="tab" id="tab-prepare">
+  <div class="kicker">Before &amp; during your trip</div>
+  <h1 class="largetitle">Prepare</h1>
+  <div id="more-prep"></div>
+  <div id="more-borders"></div>
+  <div id="more-phrasebook"></div>
+  <div id="more-survive"></div>
+  <div class="grouphdr">App &amp; notifications</div>
+  <div id="more-settings"></div>
+  <div id="more-push"></div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <div class="navbrand" aria-hidden="true"><span class="navbrand-mk">🌐</span><span data-brand="name">Journee</span></div>
+  <button data-tab="today" class="active" aria-current="page"><span class="ic" aria-hidden="true">🧭</span>Today</button>
+  <button data-tab="trip"><span class="ic" aria-hidden="true">🗺️</span>Trips</button>
+  <button data-tab="plan"><span class="ic" aria-hidden="true">📍</span>Plan</button>
+  <button data-tab="money"><span class="ic" aria-hidden="true">💴</span>Money</button>
+  <button data-tab="prepare"><span class="ic" aria-hidden="true">🧳</span>Prepare</button>
+</nav>
+
+<div class="foot"><span data-brand="name">Journee</span> · your co-pilot runs on your plan, $0/mo</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./js/app.js"></script>
+<!-- sync.js is a SEPARATE module on purpose: it loads the Firebase SDK from a CDN,
+     so if that fails (offline / blocked), only sync degrades — the app still runs. -->
+<script type="module" src="./js/sync.js"></script>
+<!-- share.js: multi-user shared trips (separate module, same reasons as sync.js). -->
+<script type="module" src="./js/share.js"></script>
+</body>
+</html>

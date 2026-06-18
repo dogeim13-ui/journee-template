@@ -1,0 +1,15 @@
+{
+  "name": "Journee",
+  "short_name": "Journee",
+  "description": "Journee — your travel co-pilot, the operating system for your trips.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f1e8",
+  "theme_color": "#16233b",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
