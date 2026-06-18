@@ -11,3 +11,9 @@ app/
 .env.*
 *.env.txt
 agent/.env.txt
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
